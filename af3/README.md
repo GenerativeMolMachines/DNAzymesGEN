@@ -28,7 +28,3 @@ The 10–23 control, run with the same protocol. There are 150 models (3 oligos 
 `intended_site = 1` marks the 75 arm-matched evaluations. None of those rows is permissive. `family_core_sequence` is `GGCTAGCTACAACGA`.
 
 The same distance and angle columns define `geometry_permissive` and `geometry_strict`.
-
-## Not in this folder
-
-`rez_apo.csv`, `rez_holo.csv`, `rez_target2.csv`, and the separate ipTM tables are intermediate extracts. Their labels do not match this release (one of them still calls the second RNA a G12V KRAS). Do not use them to recompute the manuscript tables.
