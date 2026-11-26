@@ -36,6 +36,7 @@ Repository: [GenerativeMolMachines/DNAzymesGEN](https://github.com/GenerativeMol
 | `screening_pipeline/` | Classifier-based screening and secondary-structure filtering |
 | `statistics/` | Dataset statistics scripts |
 | `visualization/` | Embedding and UMAP visualization utilities |
+| `af3/` | AlphaFold 3 cleavage-site measurements for the generated constructs and the 10–23 control |
 
 See [`generated/WORKFLOW.md`](generated/WORKFLOW.md) for checkpoint selection rationale and the full training/generation timeline.
 
