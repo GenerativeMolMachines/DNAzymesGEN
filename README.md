@@ -16,6 +16,8 @@ Repository: [GenerativeMolMachines/DNAzymesGEN](https://github.com/GenerativeMol
 > *In silico evaluation of pre-training strategies based on synthetic data for functional DNA generation*  
 > Ivan Golovkin, Stepan Druzhininskii, Daniil Litunovskiy, Amir Taldaev, Brilenkov Evgeny, Nikita Serov
 
+A manuscript based on this repository is being submitted to *Digital Discovery*.
+
 ---
 
 ## Repository layout
@@ -36,7 +38,7 @@ Repository: [GenerativeMolMachines/DNAzymesGEN](https://github.com/GenerativeMol
 | `screening_pipeline/` | Classifier-based screening and secondary-structure filtering |
 | `statistics/` | Dataset statistics scripts |
 | `visualization/` | Embedding and UMAP visualization utilities |
-| `af3/` | AlphaFold 3 cleavage-site measurements for the generated constructs and the 10–23 control |
+| `af3/` | AlphaFold 3 input scripts, cleavage-site measurements, and `structures/apo` and `structures/holo` for the coordinate archives |
 
 See [`generated/WORKFLOW.md`](generated/WORKFLOW.md) for checkpoint selection rationale and the full training/generation timeline.
 
@@ -45,7 +47,7 @@ See [`generated/WORKFLOW.md`](generated/WORKFLOW.md) for checkpoint selection ra
 ## Prerequisites
 
 - Linux with NVIDIA GPU (CUDA 11.8 recommended)
-- [Git LFS](https://git-lfs.com/) — required for checkpoints and large datasets
+- [Git LFS](https://git-lfs.com/) — required for the WGAN checkpoints and for zip archives. Training tables, generated sequence tables, and the LightGBM model are ordinary Git files
 - [Conda](https://docs.conda.io/) (Miniconda or Mambaforge)
 - [NUPACK 4](https://www.nupack.org/) — **not included** in this repo; install separately for MFE calculations and screening
 
@@ -57,6 +59,8 @@ git clone https://github.com/GenerativeMolMachines/DNAzymesGEN.git
 cd DNAzymesGEN
 git lfs pull
 ```
+
+`git lfs pull` replaces the checkpoint and archive pointers with the files. The same step is `scripts/env/pull_lfs.sh`. GitHub's "Download ZIP" does not include those objects: the WGAN checkpoints are about 395 MB each, above the 100 MB limit for an ordinary Git file, so they have to travel through Git LFS. The tables under `Data/`, `generated/`, and `af3/measurements/` are already the files themselves.
 
 ---
 
@@ -71,7 +75,39 @@ conda install -c conda-forge cudatoolkit=11.8 cudnn=8.9 -y
 pip install -r requirements-gpu.txt
 ```
 
-Update `scripts/env/gpu_env.sh` if your conda environment path differs from the default.
+Update `scripts/env/gpu_env.sh` if your conda environment path differs from the default. NUPACK 4 is installed into this environment when MFE filtering is needed. It is not installed by the requirements file.
+
+### Screening environment
+
+The classifier, Levenshtein filter, dot-bracket reader, and arm design use a separate environment. The classifier downloads `zhihan1996/DNABERT-2-117M` on first run.
+
+```bash
+conda create -n dnazymes-screen python=3.10 -y
+conda activate dnazymes-screen
+pip install -r requirements-screen.txt
+```
+
+### Embedding environment
+
+The HyenaDNA principal-component plots use `LongSafari/hyenadna-small-32k-seqlen-hf`, loaded by `visualization/run_wgan_embedding_umap_hyena.py`.
+
+```bash
+conda create -n dnazymes-embed python=3.10 -y
+conda activate dnazymes-embed
+pip install -r requirements-embed.txt
+```
+
+### AlphaFold 3 measurements
+
+`requirements-af3.txt` installs `gemmi` for `af3/scripts/screen_dnazyme_geometry_in_line.py`. It does not install AlphaFold 3.
+
+```bash
+conda create -n dnazymes-af3 python=3.10 -y
+conda activate dnazymes-af3
+pip install -r requirements-af3.txt
+```
+
+`scripts/env/setup_envs.sh` creates all four environments. It does not install NUPACK.
 
 ### NUPACK (optional, for MFE filtering and screening)
 
@@ -88,12 +124,6 @@ NUPACK is required for:
 - Screening pipeline secondary-structure steps
 
 Unfiltered generation (`scripts/generation/run_generation_unfiltered.sh`) does **not** require NUPACK.
-
-### Screening classifier dependencies
-
-```bash
-pip install scikit-learn lightgbm pandas numpy tqdm
-```
 
 ---
 

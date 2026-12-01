@@ -1,14 +1,13 @@
-# Git LFS — large model checkpoints, datasets, and generated outputs
+# Git LFS. GitHub rejects a single file above 100 MB, so the WGAN
+# checkpoints stay here. Each .data file is about 395 MB and each .meta
+# file is about 133 MB. Zip archives stay here too, so the apo and holo
+# structure bundles can be added without hitting that limit.
+# Training tables, generated sequence tables, and the LightGBM model are
+# ordinary Git files. A clone contains their contents without Git LFS.
 *.index filter=lfs diff=lfs merge=lfs -text
 *.data-* filter=lfs diff=lfs merge=lfs -text
 *.meta filter=lfs diff=lfs merge=lfs -text
-*.pkl filter=lfs diff=lfs merge=lfs -text
 *.pt filter=lfs diff=lfs merge=lfs -text
 *.pth filter=lfs diff=lfs merge=lfs -text
 *.h5 filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
-
-# Large tabular outputs (>1 MB typical for 250k sequences)
-**/generated_sequences*.csv filter=lfs diff=lfs merge=lfs -text
-**/generated_sequences_classification_results.csv filter=lfs diff=lfs merge=lfs -text
-Data/**/*.csv filter=lfs diff=lfs merge=lfs -text

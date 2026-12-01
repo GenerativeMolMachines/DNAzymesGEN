@@ -1,14 +1,41 @@
-# AlphaFold 3 measurements
+# AlphaFold 3
 
-Row-level cleavage-site measurements for the DNAzyme–RNA models. The geometry counts in the manuscript are computed from these two tables. AlphaFold 3 weights are not in this repository; the models were produced with a local deployment of AlphaFold 3 version 3.0.4, seed `757695114`.
+Scripts that build AlphaFold 3 inputs, the cleavage-site measurements behind the manuscript counts, and the place for the apo and holo coordinate archives. AlphaFold 3 weights are not in this repository. The models were produced with a local deployment of AlphaFold 3 version 3.0.4, seed `757695114`.
 
-Coordinates (mmCIF) and per-residue confidence (pLDDT) are not included. Interface confidence is the `iptm` and `ptm` columns.
+```text
+af3/
+  scripts/        input builders and the geometry screen
+  measurements/   one row per evaluated model
+  structures/
+    apo/          put the apo coordinate archive here
+    holo/         put the holo coordinate archive here
+```
 
-Group on the columns below. The `note` field is a comment written when the tables were assembled; it is not the cognate/cross label.
+Zip archives in this repository are stored with Git LFS. After adding a zip, `git lfs pull` (or `scripts/env/pull_lfs.sh`) replaces the pointer in a clone with the archive. The geometry script reads mmCIF, so unpack an archive before passing its directory to the script.
 
-## `rez_final_3000.csv`
+## Scripts
 
-3,000 rows, one per model of a generated construct. The grid is 60 constructs × 2 RNA pairings × 5 ionic conditions × 5 samples.
+Run the input builders from `af3/`. Each one reads a TSV in the current directory and writes JSON files to `af3/af3_inp/`.
+
+```bash
+cd af3
+python scripts/gen_af3_inputs_apo.py    # reads apo.tsv
+python scripts/gen_af3_inputs_holo.py   # reads holo.tsv
+```
+
+`apo.tsv` is `name`, `dna`, `rna`, tab-separated. `holo.tsv` adds a fourth column, a Python list of ion names such as `['Mg2+', 'Mn2+']`. One JSON is written per ion. Both builders set `modelSeeds` to `757695114`.
+
+The geometry screen walks a file or a directory of mmCIF models:
+
+```bash
+python af3/scripts/screen_dnazyme_geometry_in_line.py af3/structures/apo -o apo_geometry.csv
+```
+
+It needs `gemmi` (`requirements-af3.txt`). A permissive row has O2′–P ≤ 4.0 Å and O2′–P–O5′ ≥ 140°. A strict row has O2′–P ≤ 3.6 Å and O2′–P–O5′ ≥ 150°. The script does not label a model cognate or cross.
+
+## Measurements
+
+`measurements/rez_final_3000.csv` has 3,000 rows, one per model of a generated construct: 60 constructs × 2 RNA pairings × 5 ionic conditions × 5 samples.
 
 - Constructs: the ten EDS cores and ten MFE cores that passed the dot-bracket screen, each assembled with the T1S1, T1S2, and T2S1 arms. `construct` is the name used in the manuscript (`EDS39T1S1`).
 - `pairing`: `cognate` is the RNA the arms were built for; `cross` is the other RNA, with the arms left unchanged.
@@ -21,10 +48,8 @@ Group on the columns below. The `note` field is a comment written when the table
 
 The manuscript counts are grouped sums of these flags. On the cognate rows, `EDS39T1S1` is permissive in 20 of 25 models, `MFE123T1S1` in 7 of 25, and `MFE191T1S2` in 3 of 25.
 
-## `rez_real_dnazymes.csv`
-
-The 10–23 control, run with the same protocol. There are 150 models (3 oligos × 2 RNAs × 5 conditions × 5 samples) and 225 rows: each EIF3C model is scored at both GU junctions, so 75 files contribute two rows and 75 files contribute one.
+`measurements/rez_real_dnazymes.csv` is the 10–23 control, run with the same protocol. There are 150 models (3 oligos × 2 RNAs × 5 conditions × 5 samples) and 225 rows: each EIF3C model is scored at both GU junctions, so 75 files contribute two rows and 75 files contribute one.
 
 `intended_site = 1` marks the 75 arm-matched evaluations. None of those rows is permissive. `family_core_sequence` is `GGCTAGCTACAACGA`.
 
-The same distance and angle columns define `geometry_permissive` and `geometry_strict`.
+The same distance and angle columns define `geometry_permissive` and `geometry_strict`. Interface confidence is the `iptm` and `ptm` columns of both tables. Group on the columns above. The `note` field is a comment written when the tables were assembled; it is not the cognate/cross label.

@@ -1,0 +1,11 @@
+# Embedding plots: conda env dnazymes-embed, Python 3.10.
+# visualization/run_wgan_embedding_umap_hyena.py loads
+# LongSafari/hyenadna-small-32k-seqlen-hf on first run.
+pandas>=1.5
+numpy>=1.23
+matplotlib>=3.6
+scikit-learn>=1.2
+torch>=2.1
+transformers>=4.36
+umap-learn>=0.5
+tqdm>=4.65

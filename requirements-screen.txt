@@ -1,0 +1,13 @@
+# Screening environment: conda env dnazymes-screen, Python 3.10.
+# The activity classifier loads zhihan1996/DNABERT-2-117M on first run.
+pandas>=1.5
+numpy>=1.23
+scikit-learn>=1.2
+lightgbm>=4.0
+joblib>=1.2
+tqdm>=4.65
+torch>=2.1
+transformers>=4.36
+biopython>=1.83
+python-Levenshtein>=0.21
+forgi>=2.0

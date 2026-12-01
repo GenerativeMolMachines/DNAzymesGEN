@@ -1,0 +1,3 @@
+# Cleavage-site measurements from mmCIF: conda env dnazymes-af3, Python 3.10.
+# This does not install AlphaFold 3. The weights are not in this repository.
+gemmi>=0.6
