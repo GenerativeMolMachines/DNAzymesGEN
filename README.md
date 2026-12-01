@@ -28,7 +28,7 @@ A manuscript based on this repository is being submitted to *Digital Discovery*.
 | `scripts/` | Pipeline entry points: training, generation, evaluation, MFE analysis |
 | `scripts/env/` | GPU environment setup (`gpu_env.sh`) |
 | `scripts/training/` | Training orchestrator and fine-tuning launcher |
-| `scripts/generation/` | Batch sequence generation shell scripts |
+| `scripts/generation/` | WGAN generation scripts, plus the EDS and MFE corpus generators |
 | `scripts/evaluation/` | Checkpoint JSD evaluation |
 | `scripts/analysis/` | Post-hoc MFE statistics and bootstrap tests |
 | `improved_wgan_training/` | DNA sequence WGAN-GP core modules (train, generate, evaluate) |
@@ -249,6 +249,8 @@ python run_model.py --input /path/to/sequences.csv
 | `scripts/training/run_training.py` | End-to-end training orchestrator |
 | `scripts/training/run_finetune.sh` | Fine-tune launcher |
 | `scripts/generation/run_generation_unfiltered.sh` | Batch unfiltered generation |
+| `scripts/generation/eds/algorithm.py` | EDS corpus generator |
+| `scripts/generation/mfe/Server_version.ipynb` | MFE corpus generator |
 | `scripts/evaluation/run_evaluation.sh` | JSD checkpoint evaluation |
 | `scripts/analysis/compute_mfe_nofilter_comparison.py` | Post-hoc MFE comparison |
 | `screening_pipeline/run_screening.py` | Screening pipeline driver |
@@ -259,8 +261,8 @@ python run_model.py --input /path/to/sequences.csv
 
 | File | Description |
 |------|-------------|
-| `Data/EDS/distrib_result.csv` | EDS-matched synthetic sequences |
-| `Data/MFE/seq2 - seq2.csv` | MFE-bounded synthetic sequences |
+| `Data/EDS/distrib_result.csv` | EDS-matched synthetic sequences used for pre-training. The generator is `scripts/generation/eds/algorithm.py`; it writes `result.csv` and does not replace this table |
+| `Data/MFE/seq2 - seq2.csv` | MFE-bounded synthetic sequences used for pre-training. The generator is `scripts/generation/mfe/Server_version.ipynb`; it writes `Sequences_postproc.csv` and does not replace this table |
 | `Data/Sequence_Craft/SequenceCraft_dataset.csv` | 549 experimentally validated DNAzymes |
 | `Data/Negatives/` | Negative control sequences |
 

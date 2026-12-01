@@ -1,0 +1,8 @@
+pandas==2.2.3
+numpy==1.26.4
+matplotlib==3.10.3
+scipy==1.13.1
+tqdm==4.67.1
+deap==1.4.3
+rapidfuzz==3.14.1
+numba==0.61.2

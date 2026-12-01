@@ -1,0 +1,6 @@
+nupack==4.0.2.0
+deap==1.4.3
+pandas==2.3.0
+matplotlib==3.10.3
+numpy==2.2.2
+Levenshtein==0.27.1
