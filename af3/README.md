@@ -1,6 +1,6 @@
 # AlphaFold 3
 
-Scripts that build AlphaFold 3 inputs, the cleavage-site measurements behind the manuscript counts, and the place for the apo and holo coordinate archives. AlphaFold 3 weights are not in this repository. The models were produced with a local deployment of AlphaFold 3 version 3.0.4, seed `757695114`.
+Scripts that build AlphaFold 3 inputs, the cleavage-site measurements behind the manuscript counts, and the apo and holo coordinate archives. AlphaFold 3 weights are not in this repository. The 3,000 construct models behind `measurements/` were produced with a local deployment of AlphaFold 3 version 3.0.4, seed `757695114`.
 
 ```text
 af3/
@@ -12,9 +12,12 @@ af3/
   eds_ft/          Q1 DNA models, fine-tuned EDS
   mfe_pretrain/    Q1 DNA models, pre-trained MFE
   mfe_ft/          Q1 DNA models, fine-tuned MFE
+  sequence_craft/  original outputs for the 549 SequenceCraft systems
 ```
 
 `eds_pretrain/apo_holo.zip`, `eds_ft/apo_holo.zip`, `mfe_pretrain/apo_holo.zip`, and `mfe_ft/apo_holo.zip` sit next to `RS/`. They are ordinary Git files. Each archive holds the AlphaFold 3 models of the DNA cores listed in the matching `generated/<name>_nofilter/levenshtein_q1.csv`. The number in a filename is that table's row, counting from 1. The counts are EDS pre-training 151, EDS fine-tuning 767, MFE pre-training 69, and MFE fine-tuning 618. Every sequence has five models: `apo`, and one each with Ca, Mg, Mn, and Zn. These files contain the DNA core and, where named, that ion. They do not contain an RNA substrate. Paths inside an archive are `af3_out/<name>_nofilter_<row>_<condition>/<name>_nofilter_<row>_<condition>_model.cif`. These are the models of the sequences that passed the Levenshtein quartile. They are not the 3,000 construct models in `measurements/rez_final_3000.csv`.
+
+`sequence_craft/apo_holo.tar.bz2` is the original AlphaFold 3 output for the 549 SequenceCraft systems, in the same order as `Data/Sequence_Craft/SequenceCraft_dataset.csv` (column `e`; 349 unique sequences). Job `<i>` is row `i` of that table, counting from 0. Each job is a DNA core with five samples from seed `1880660280`. The input has no RNA and no divalent ion. Paths inside the archive are `af3_out/<i>/`. It is an ordinary Git file.
 
 `RS/negative.zip` is an ordinary Git file. It holds the AlphaFold 3 models of the random-sequence (RS) negatives: 132 sequences, each in five conditions (`apo`, `ca`, `mg`, `mn`, `zn`), one mmCIF per condition. The paths inside the archive are `af3_out/<id>_<condition>/<id>_<condition>_model.cif`.
 
