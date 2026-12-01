@@ -13,9 +13,12 @@ af3/
   mfe_pretrain/    Q1 DNA models, pre-trained MFE
   mfe_ft/          Q1 DNA models, fine-tuned MFE
   sequence_craft/  original outputs for the 549 SequenceCraft systems
+  SC_based_generation/  Q1 DNA models, SequenceCraft-trained WGAN
 ```
 
 `eds_pretrain/apo_holo.zip`, `eds_ft/apo_holo.zip`, `mfe_pretrain/apo_holo.zip`, and `mfe_ft/apo_holo.zip` sit next to `RS/`. They are ordinary Git files. Each archive holds the AlphaFold 3 models of the DNA cores listed in the matching `generated/<name>_nofilter/levenshtein_q1.csv`. The number in a filename is that table's row, counting from 1. The counts are EDS pre-training 151, EDS fine-tuning 767, MFE pre-training 69, and MFE fine-tuning 618. Every sequence has five models: `apo`, and one each with Ca, Mg, Mn, and Zn. These files contain the DNA core and, where named, that ion. They do not contain an RNA substrate. Paths inside an archive are `af3_out/<name>_nofilter_<row>_<condition>/<name>_nofilter_<row>_<condition>_model.cif`. These are the models of the sequences that passed the Levenshtein quartile. They are not the 3,000 construct models in `measurements/rez_final_3000.csv`.
+
+`SC_based_generation/apo_holo.zip` is the same kind of archive for the WGAN trained only on SequenceCraft. It holds the 583 DNA cores in `generated/sequence_craft_nofilter/levenshtein_q1.csv`. The number in `sc_<row>_<condition>` is that table's row, counting from 1. Each sequence has five models: `apo`, and one each with Ca, Mg, Mn, and Zn. There is no RNA substrate. It is an ordinary Git file.
 
 `sequence_craft/apo_holo.tar.bz2` is the original AlphaFold 3 output for the 549 SequenceCraft systems, in the same order as `Data/Sequence_Craft/SequenceCraft_dataset.csv` (column `e`; 349 unique sequences). Job `<i>` is row `i` of that table, counting from 0. Each job is a DNA core with five samples from seed `1880660280`. The input has no RNA and no divalent ion. Paths inside the archive are `af3_out/<i>/`. It is an ordinary Git file.
 
