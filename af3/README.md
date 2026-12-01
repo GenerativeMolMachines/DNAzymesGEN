@@ -6,12 +6,15 @@ Scripts that build AlphaFold 3 inputs, the cleavage-site measurements behind the
 af3/
   scripts/        input builders and the geometry screen
   measurements/   one row per evaluated model
-  structures/
-    apo/          put the apo coordinate archive here
-    holo/         put the holo coordinate archive here
+  structures/     one zip with the apo and holo forms
+  RS/             random-sequence negative models
 ```
 
-Zip archives in this repository are stored with Git LFS. After adding a zip, `git lfs pull` (or `scripts/env/pull_lfs.sh`) replaces the pointer in a clone with the archive. The geometry script reads mmCIF, so unpack an archive before passing its directory to the script.
+Put the apo and holo coordinate archive in `structures/`. It is one zip for both forms. A zip above GitHub's 100 MB limit is stored with Git LFS; `git lfs pull` (or `scripts/env/pull_lfs.sh`) replaces the pointer with the archive.
+
+`RS/negative.zip` is an ordinary Git file. It holds the AlphaFold 3 models of the random-sequence (RS) negatives: 132 sequences, each in five conditions (`apo`, `ca`, `mg`, `mn`, `zn`), one mmCIF per condition. The paths inside the archive are `af3_out/<id>_<condition>/<id>_<condition>_model.cif`.
+
+The geometry script reads mmCIF, so unpack an archive before passing its directory to the script.
 
 ## Scripts
 
@@ -28,7 +31,8 @@ python scripts/gen_af3_inputs_holo.py   # reads holo.tsv
 The geometry screen walks a file or a directory of mmCIF models:
 
 ```bash
-python af3/scripts/screen_dnazyme_geometry_in_line.py af3/structures/apo -o apo_geometry.csv
+python af3/scripts/screen_dnazyme_geometry_in_line.py af3/structures -o geometry.csv
+python af3/scripts/screen_dnazyme_geometry_in_line.py af3/RS/af3_out -o rs_geometry.csv
 ```
 
 It needs `gemmi` (`requirements-af3.txt`). A permissive row has O2′–P ≤ 4.0 Å and O2′–P–O5′ ≥ 140°. A strict row has O2′–P ≤ 3.6 Å and O2′–P–O5′ ≥ 150°. The script does not label a model cognate or cross.

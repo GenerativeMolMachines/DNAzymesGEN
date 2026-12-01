@@ -38,7 +38,7 @@ A manuscript based on this repository is being submitted to *Digital Discovery*.
 | `screening_pipeline/` | Classifier-based screening and secondary-structure filtering |
 | `statistics/` | Dataset statistics scripts |
 | `visualization/` | Embedding and UMAP visualization utilities |
-| `af3/` | AlphaFold 3 input scripts, cleavage-site measurements, and `structures/apo` and `structures/holo` for the coordinate archives |
+| `af3/` | AlphaFold 3 input scripts, cleavage-site measurements, one `structures/` archive for the apo and holo forms, and `RS/negative.zip` for the random-sequence negatives |
 
 See [`generated/WORKFLOW.md`](generated/WORKFLOW.md) for checkpoint selection rationale and the full training/generation timeline.
 
