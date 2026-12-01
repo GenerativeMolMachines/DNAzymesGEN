@@ -254,6 +254,7 @@ python run_model.py --input /path/to/sequences.csv
 | `scripts/evaluation/run_evaluation.sh` | JSD checkpoint evaluation |
 | `scripts/analysis/compute_mfe_nofilter_comparison.py` | Post-hoc MFE comparison |
 | `screening_pipeline/run_screening.py` | Screening pipeline driver |
+| `screening_pipeline/classifier_new_version/generate_training_sequences.py` | Classifier sequences and labels, without embeddings |
 
 ---
 
