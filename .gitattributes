@@ -1,7 +1,7 @@
 # Git LFS. GitHub rejects a single file above 100 MB, so the WGAN
 # checkpoints stay here. Each .data file is about 395 MB and each .meta
-# file is about 133 MB. Zip archives stay here too, so the apo and holo
-# structure bundles can be added without hitting that limit.
+# file is about 133 MB. Zip archives stay here too, except the structure
+# archives listed below, which are under that limit.
 # Training tables, generated sequence tables, and the LightGBM model are
 # ordinary Git files. A clone contains their contents without Git LFS.
 *.index filter=lfs diff=lfs merge=lfs -text
@@ -11,5 +11,9 @@
 *.pth filter=lfs diff=lfs merge=lfs -text
 *.h5 filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
-# The RS archive is 11 MB, so it is an ordinary Git file.
+# These structure archives are under 100 MB, so they are ordinary Git files.
 af3/RS/negative.zip !filter !diff !merge -text
+af3/eds_pretrain/apo_holo.zip !filter !diff !merge -text
+af3/eds_ft/apo_holo.zip !filter !diff !merge -text
+af3/mfe_pretrain/apo_holo.zip !filter !diff !merge -text
+af3/mfe_ft/apo_holo.zip !filter !diff !merge -text

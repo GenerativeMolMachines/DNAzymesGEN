@@ -4,13 +4,17 @@ Scripts that build AlphaFold 3 inputs, the cleavage-site measurements behind the
 
 ```text
 af3/
-  scripts/        input builders and the geometry screen
-  measurements/   one row per evaluated model
-  structures/     one zip with the apo and holo forms
-  RS/             random-sequence negative models
+  scripts/         input builders and the geometry screen
+  measurements/    one row per evaluated model
+  structures/      empty slot for a later construct archive
+  RS/              random-sequence negative models
+  eds_pretrain/    Q1 DNA models, pre-trained EDS
+  eds_ft/          Q1 DNA models, fine-tuned EDS
+  mfe_pretrain/    Q1 DNA models, pre-trained MFE
+  mfe_ft/          Q1 DNA models, fine-tuned MFE
 ```
 
-Put the apo and holo coordinate archive in `structures/`. It is one zip for both forms. A zip above GitHub's 100 MB limit is stored with Git LFS; `git lfs pull` (or `scripts/env/pull_lfs.sh`) replaces the pointer with the archive.
+`eds_pretrain/apo_holo.zip`, `eds_ft/apo_holo.zip`, `mfe_pretrain/apo_holo.zip`, and `mfe_ft/apo_holo.zip` sit next to `RS/`. They are ordinary Git files. Each archive holds the AlphaFold 3 models of the DNA cores listed in the matching `generated/<name>_nofilter/levenshtein_q1.csv`. The number in a filename is that table's row, counting from 1. The counts are EDS pre-training 151, EDS fine-tuning 767, MFE pre-training 69, and MFE fine-tuning 618. Every sequence has five models: `apo`, and one each with Ca, Mg, Mn, and Zn. These files contain the DNA core and, where named, that ion. They do not contain an RNA substrate. Paths inside an archive are `af3_out/<name>_nofilter_<row>_<condition>/<name>_nofilter_<row>_<condition>_model.cif`. These are the models of the sequences that passed the Levenshtein quartile. They are not the 3,000 construct models in `measurements/rez_final_3000.csv`.
 
 `RS/negative.zip` is an ordinary Git file. It holds the AlphaFold 3 models of the random-sequence (RS) negatives: 132 sequences, each in five conditions (`apo`, `ca`, `mg`, `mn`, `zn`), one mmCIF per condition. The paths inside the archive are `af3_out/<id>_<condition>/<id>_<condition>_model.cif`.
 
@@ -31,7 +35,7 @@ python scripts/gen_af3_inputs_holo.py   # reads holo.tsv
 The geometry screen walks a file or a directory of mmCIF models:
 
 ```bash
-python af3/scripts/screen_dnazyme_geometry_in_line.py af3/structures -o geometry.csv
+python af3/scripts/screen_dnazyme_geometry_in_line.py af3/eds_ft/af3_out -o geometry.csv
 python af3/scripts/screen_dnazyme_geometry_in_line.py af3/RS/af3_out -o rs_geometry.csv
 ```
 

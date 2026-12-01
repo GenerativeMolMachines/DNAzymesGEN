@@ -38,7 +38,7 @@ A manuscript based on this repository is being submitted to *Digital Discovery*.
 | `screening_pipeline/` | Classifier-based screening and secondary-structure filtering |
 | `statistics/` | Dataset statistics scripts |
 | `visualization/` | Embedding and UMAP visualization utilities |
-| `af3/` | AlphaFold 3 input scripts, cleavage-site measurements, one `structures/` archive for the apo and holo forms, and `RS/negative.zip` for the random-sequence negatives |
+| `af3/` | AlphaFold 3 input scripts, cleavage-site measurements, Q1 apo and holo models for the four generators (`eds_pretrain/`, `eds_ft/`, `mfe_pretrain/`, `mfe_ft/`), and `RS/negative.zip` for the random-sequence negatives |
 
 See [`generated/WORKFLOW.md`](generated/WORKFLOW.md) for checkpoint selection rationale and the full training/generation timeline.
 
@@ -60,7 +60,7 @@ cd DNAzymesGEN
 git lfs pull
 ```
 
-`git lfs pull` replaces the checkpoint and archive pointers with the files. The same step is `scripts/env/pull_lfs.sh`. GitHub's "Download ZIP" does not include those objects: the WGAN checkpoints are about 395 MB each, above the 100 MB limit for an ordinary Git file, so they have to travel through Git LFS. The tables under `Data/`, `generated/`, and `af3/measurements/` are already the files themselves.
+`git lfs pull` replaces the checkpoint and archive pointers with the files. The same step is `scripts/env/pull_lfs.sh`. GitHub's "Download ZIP" does not include those objects: the WGAN checkpoints are about 395 MB each, above the 100 MB limit for an ordinary Git file, so they have to travel through Git LFS. The tables under `Data/`, `generated/`, and `af3/measurements/`, and the structure archives `af3/RS/negative.zip`, `af3/eds_pretrain/apo_holo.zip`, `af3/eds_ft/apo_holo.zip`, `af3/mfe_pretrain/apo_holo.zip`, and `af3/mfe_ft/apo_holo.zip`, are already the files themselves.
 
 ---
 
