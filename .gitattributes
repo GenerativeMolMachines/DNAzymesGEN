@@ -18,3 +18,4 @@ af3/eds_ft/apo_holo.zip !filter !diff !merge -text
 af3/mfe_pretrain/apo_holo.zip !filter !diff !merge -text
 af3/mfe_ft/apo_holo.zip !filter !diff !merge -text
 af3/SC_based_generation/apo_holo.zip !filter !diff !merge -text
+af3/structures/AF3_inp_out.tar.bz2 filter=lfs diff=lfs merge=lfs -text
