@@ -16,8 +16,6 @@ Repository: [GenerativeMolMachines/DNAzymesGEN](https://github.com/GenerativeMol
 > *In silico evaluation of pre-training strategies based on synthetic data for functional DNA generation*  
 > Ivan Golovkin, Stepan Druzhininskii, Daniil Litunovskiy, Amir Taldaev, Brilenkov Evgeny, Nikita Serov
 
-A manuscript based on this repository is being submitted to *Digital Discovery*.
-
 ---
 
 ## Repository layout
